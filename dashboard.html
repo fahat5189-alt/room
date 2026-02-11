@@ -1,0 +1,23 @@
+<h2>รายรับรายจ่าย</h2>
+
+<form method="POST">
+<select name="type">
+<option value="income">รายรับ</option>
+<option value="expense">รายจ่าย</option>
+</select>
+<input name="amount" placeholder="จำนวนเงิน">
+<input name="date" type="date">
+<button>บันทึก</button>
+</form>
+
+<h3>สรุปยอด</h3>
+<p>รายรับ: {{income}}</p>
+<p>รายจ่าย: {{expense}}</p>
+<p>คงเหลือ: {{balance}}</p>
+
+<h3>รายการทั้งหมด</h3>
+{% for d in data %}
+<p>{{d[2]}} | {{d[0]}} | {{d[1]}}</p>
+{% endfor %}
+
+<a href="/logout">ออกจากระบบ</a>
